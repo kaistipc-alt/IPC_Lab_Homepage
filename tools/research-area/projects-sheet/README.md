@@ -1,3 +1,5 @@
+> **보관용 (2026-12-22부터 사용하지 않음).** 뉴스·과제·논문 내용은 이제 구글 시트가 아니라 저장소의 `_data/` 폴더에서 관리합니다. 루트의 README.md를 보세요. 아래는 예전 구글 시트 + Apps Script 방식의 기록입니다.
+
 # Projects sheet (live "Current projects" lists)
 
 The research-area page and the five application pages load their project lists from a Google

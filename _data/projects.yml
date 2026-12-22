@@ -1,0 +1,89 @@
+# 연구 과제 목록 (Research Area 메인 페이지와 각 응용 분야 페이지 아래쪽)
+# - 위에 있을수록 먼저 표시됩니다.
+# - status: ongoing (진행 중) 또는 completed (완료, "Completed projects" 접기 안에 표시)
+# - app: ai, ev, humanoids, rf, wpt 중 하나 → 그 응용 분야 페이지에도 표시. 비워 두면 메인 페이지에만 표시되고 area 글자가 붙습니다.
+# - logo: research-area-v3/assets/partners/ 폴더 안 파일 이름. 비우면 partner_short 글자가 대신 나옵니다.
+# - 사용법: README.md 의 "과제 추가" 항목을 보세요.
+
+- title: "High-performance AI accelerator power delivery (MBVR + IVR)"
+  partner: "Samsung Electronics (System LSI)"
+  partner_short: "Samsung"
+  logo: "samsung.png"
+  app: "ai"
+  start: "2025.10"
+  end: "2028.09"
+  status: ongoing
+
+- title: "Power electronics for high-performance AI semiconductors: component, circuit, architecture and system"
+  partner: "National Research Foundation of Korea (NRF) · Outstanding Young Scientist Grant"
+  partner_short: "NRF"
+  logo: "nrf.svg"
+  app: "ai"
+  start: "2025.03"
+  end: ""
+  status: ongoing
+
+- title: "Electric-vehicle charging architectures (vehicle-to-vehicle charging)"
+  partner: "Hyundai Motor Company"
+  partner_short: "Hyundai"
+  logo: "hyundai.png"
+  app: "ev"
+  start: "2026.03"
+  end: ""
+  status: ongoing
+
+- title: "Next-generation magnetic components for electric vehicles"
+  partner: "Consortium led by Chang Sung Corporation, with Hyundai Motor Company and research institutes"
+  partner_short: "Chang Sung"
+  logo: "changsung.png"
+  app: "ev"
+  start: "2026"
+  end: ""
+  status: ongoing
+
+- title: "SMA–motor hybrid actuation for humanoid robots"
+  partner: "Korea Institute of Machinery and Materials (KIMM)"
+  partner_short: "KIMM"
+  logo: "kimm.png"
+  app: "humanoids"
+  start: "2025.04"
+  end: ""
+  status: ongoing
+
+- title: "High-performance RF power amplifier and impedance matching systems"
+  partner: "Samsung Research"
+  partner_short: "Samsung"
+  logo: "samsung.png"
+  app: "rf"
+  start: "2025.04"
+  end: ""
+  status: ongoing
+
+- title: "Development of a Digital Twin Solution for Power Electronics"
+  partner: "Samsung Electronics (Network)"
+  partner_short: "Samsung"
+  logo: "samsung.png"
+  app: ""
+  area: "Digital Twin"
+  start: "2025.09"
+  end: ""
+  status: ongoing
+
+- title: "Power processing unit (PPU) for ion thrusters"
+  partner: "Korea Aerospace Research Institute (KARI) · Co-PI"
+  partner_short: "KARI"
+  logo: "kari.svg"
+  app: ""
+  area: "Aerospace"
+  start: "2025.03"
+  end: ""
+  status: ongoing
+
+- title: "Multi-output wireless power transfer for future smart factories"
+  partner: "VODA"
+  partner_short: "VODA"
+  logo: "voda.png"
+  app: "wpt"
+  start: "2025.04"
+  end: ""
+  status: completed

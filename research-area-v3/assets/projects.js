@@ -1,6 +1,5 @@
-// Live project lists from the Google Sheet (Apps Script web app).
-// The page ships a static copy of the lists; when IPC_PROJECTS_URL is set, both lists are
-// replaced with the sheet's current rows on every page load.
+// Project lists from _data/projects.yml (published by GitHub Pages as data/projects.json).
+// The page ships a static copy of the lists; it is replaced with the current file on every page load.
 (() => {
   const root = document.querySelector('[data-projects]');
   const url = window.IPC_PROJECTS_URL;
@@ -18,7 +17,7 @@
     const per = period(p);
     return `<li><span class="proj-logo">${logo(p)}</span><div class="proj-copy"><h3>${esc(p.title)}</h3><p>${tag}${esc(p.partner)}</p></div>${per ? `<span class="proj-period">${esc(per)}</span>` : ''}</li>`;
   };
-  const KEY = 'ipc-projects:' + (app || 'all');
+  const KEY = 'ipc-projects:v2:' + (app || 'all');
   let shown = '';
   const render = d => {
     const sig = JSON.stringify(d.projects || []);
@@ -36,9 +35,9 @@
       }
       root.hidden = !now.length && !done.length && !!app;
   };
-  // Show the last list this browser saw right away, then refresh from the sheet (Apps Script takes 1-3 s).
+  // Show the last list this browser saw right away, then load the current file.
   try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c) render(c); } catch (e) {}
-  fetch(url + (url.includes('?') ? '&' : '?') + (app ? 'app=' + encodeURIComponent(app) : 'all=1') + '&_=' + Date.now(), { cache: 'no-store' })
+  fetch(prefix + url, { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => { render(d); try { localStorage.setItem(KEY, JSON.stringify({ projects: d.projects })); } catch (e) {} })
     .catch(() => {}); // keep what is shown

@@ -1,3 +1,4 @@
-// Set this to the Apps Script web app URL (ends with /exec) to load the project lists live
-// from the Google Sheet. Leave empty to show the static lists built into the page.
-window.IPC_PROJECTS_URL = 'https://script.google.com/macros/s/AKfycbwNoBz6CV-hy7kZjFKRyhjerlrpG4nm5H89jLuc-ZBmju-F5C6c2HOVDi-XXwvABpcv/exec?type=projects';
+// Project lists come from _data/projects.yml in this repository (published as data/projects.json).
+// To add or edit a project, change _data/projects.yml (see README.md). No code change is needed.
+// Path from the research-area-v3 folder to the JSON file; detail pages add their own "../" prefix.
+window.IPC_PROJECTS_URL = '../data/projects.json';

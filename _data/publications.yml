@@ -1,0 +1,525 @@
+# 논문 목록 (Publications 페이지: /publications/)
+# - 새 논문은 해당 목록(journals 또는 conferences)의 맨 위에 추가하세요.
+# - 번호(J29, C44 …)는 연도·월 순서로 자동으로 매겨집니다.
+# - 사용법: README.md 의 "논문 추가" 항목을 보세요.
+
+journals:
+
+  - title: "Reverse-Pulse Charging Method of Lithium Batteries for Stable Charging at Low Temperature"
+    authors: "J. Lee, S. H. Ha, H. Yoon, J. Baek, and G. W. Moon"
+    venue: "Journal of Electrochemical Science and Technology"
+    year: 2025
+    month: 1
+    link: "https://doi.org/10.33961/jecst.2024.00969"
+
+  - title: "Mini-LEGO CPU Voltage Regulator"
+    authors: "Y. Elasser, J. Baek, K. Radhakrishnan, H. Gan, J. Douglas, H. K. Krishnamurthy, X. Li, S. Jiang, V. De, C. R. Sullivan, and M. Chen"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2024
+    month: 3
+    link: "https://doi.org/10.1109/tpel.2023.3337171"
+
+  - title: "Circuits and Magnetics co-Design for Ultra-thin Vertical Power Delivery: A Snapshot Review"
+    authors: "Y. Elasser, H. Li, P. Wang, J. Baek, K. Radhakrishnan, S. Jiang, H. Gan, X. Zhang, D. Giuliano, and M. Chen"
+    venue: "MRS Advances"
+    year: 2023
+    month: 12
+    link: "https://doi.org/10.1557/s43580-023-00724-w"
+
+  - title: "MIPS: Multiphase Integrated Planar Symmetric Coupled Inductor for Ultrathin VRM"
+    authors: "J. Baek, Y. Elasser, and M. Chen"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2023
+    month: 5
+    link: "https://doi.org/10.1109/tpel.2023.3236152"
+
+  - title: "Matrix Coupled All-in-One Magnetics for PWM Power Conversion"
+    authors: "P. Wang, D. Zhou, Y. Elasser, J. Baek, and M. Chen"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2022
+    month: 12
+    link: "https://doi.org/10.1109/tpel.2022.3194418"
+    badges: ["Highlighted Paper"]
+
+  - title: "Vertical Stacked LEGO-PoL CPU Voltage Regulator"
+    authors: "J. Baek, Y. Elasser, K. Radhakrishnan, H. Gan, J. Douglas, H. K. Krishnamurthy, X. Li, S. Jiang, C. R. Sullivan, and M. Chen"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2022
+    month: 6
+    link: "https://doi.org/10.1109/tpel.2021.3135386"
+    badges: ["1st Prize Paper Award", "Highlighted Paper"]
+
+  - title: "Frequency-Variable Resonant Self-Heating Technique for Lithium-Ion Batteries at Low Temperature"
+    authors: "S. H. Ha, J. Lee, H. Yoon, T. R. Park, J. Baek, J. S. Kim, and G. W. Moon"
+    venue: "IEEE Transactions on Aerospace and Electronic Systems"
+    year: 2022
+    month: 8
+    link: "https://doi.org/10.1109/taes.2022.3151322"
+
+  - title: "Reluctance-Based Dynamic Models for Multiphase Coupled Inductor Buck Converters"
+    authors: "Z. Daniel, E. Youssef, J. Baek, and M. Chen"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2022
+    month: 2
+    link: "https://doi.org/10.1109/tpel.2021.3105085"
+
+  - title: "High-Efficiency LLC Resonant Converter with Reconfigurable Voltage Multiplying Rectifier (RVMR) for Wide Output Voltage Applications"
+    authors: "J. Baek, K. W Kim, H. S. Youn, and C. E. Kim"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2021
+    month: 7
+    link: "https://doi.org/10.1109/tpel.2020.3047005"
+
+  - title: "A Reconfigurable Totem-pole PFC Rectifier With Light Load Optimization Control Strategy And Soft-switching Capability"
+    authors: "Y. D. Lee, G. W. Moon, J. Baek, and C. E. Kim"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2021
+    month: 4
+    link: "https://doi.org/10.1109/tpel.2020.3019085"
+
+  - title: "Three-Switch LLC Resonant Converter for High-Efficiency Adapter with Universal Input Voltage"
+    authors: "C. E. Kim, J. Baek, and J. B. Lee"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2021
+    month: 1
+    link: "https://doi.org/10.1109/tpel.2020.3002383"
+
+  - title: "Effective Hold-up Time Extension Method using Fan Control in Server Power Systems"
+    authors: "J. Baek, J. B. Lee, and J. K. Kim"
+    venue: "IEEE Transactions on Industrial Electronics"
+    year: 2020
+    month: 7
+    link: "https://doi.org/10.1109/tie.2019.2934032"
+
+  - title: "Semiresonant Half-Bridge Zeta Converter with Reduced Turn-off Currents for High Efficiency Power Supply"
+    authors: "J. Baek, C. E. Kim, and J. B. Lee"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2020
+    month: 5
+    link: "https://doi.org/10.1109/tpel.2019.2943027"
+
+  - title: "An Interleaved Totem-pole Bridgeless Boost PFC Converter with Soft-Switching Capability Adopting Phase-Shifting Control"
+    authors: "M. H. Park, J. Baek, Y. Jeong, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2019
+    month: 11
+    link: "https://doi.org/10.1109/tpel.2019.2900342"
+
+  - title: "A New Standby Structure Integrated with Boost PFC Converter for Server Power Supply"
+    authors: "J. Baek, J. K. Kim, J. B. Lee, M. H. Park, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2019
+    month: 6
+    link: "https://doi.org/10.1109/tpel.2018.2871138"
+
+  - title: "Improved Three Switch-Active Clamp Forward Converter With Low Switching and Conduction Losses"
+    authors: "C. E. Kim, J. Baek, and J. B. Lee"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2019
+    month: 6
+    link: "https://doi.org/10.1109/tpel.2018.2866761"
+
+  - title: "Interleaved Active Clamp Forward Converter Adopting Additional Series-Connected Secondary Windings for Wide Input and High Current Output Applications"
+    authors: "H. S. Youn, J. Baek, and J. K. Kim"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2019
+    month: 5
+    link: "https://doi.org/10.1109/TPEL.2018.2859259"
+
+  - title: "A New Zero-Voltage Switching Half-Bridge Converter With Reduced Primary Conduction And Snubber Losses In Wide-Input-Voltage Applications"
+    authors: "J. B. Lee, J. Baek, and J. K. Kim"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2018
+    month: 12
+    link: "https://doi.org/10.1109/tpel.2018.2799726"
+
+  - title: "A Simple SR Gate Driving Circuit with Reduced Gate Driving Loss for Phase-Shifted Full-Bridge Converter"
+    authors: "J. Baek, C. E. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2018
+    month: 11
+    link: "https://doi.org/10.1109/tpel.2018.2789340"
+
+  - title: "High-Efficiency Single-Stage LLC Resonant Converter for Wide-Input-Voltage Range"
+    authors: "C. E. Kim, J. Baek, and J. B. Lee"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2018
+    month: 9
+    link: "https://doi.org/10.1109/tpel.2017.2772443"
+
+  - title: "Analysis on Synchronous Rectifier Control to Improve Regulation Capability of High-Frequency LLC Resonant Converter"
+    authors: "K. W. Kim, H. S. Youn, J. Baek, Y. Jeong, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2018
+    month: 8
+    link: "https://doi.org/10.1109/tpel.2017.2760902"
+
+  - title: "A Boost PFC Stage Utilized as Half-Bridge Converter for High-Efficiency DC-DC Stage in Power Supply Unit"
+    authors: "J. Baek, J. K. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2017
+    month: 10
+    link: "https://doi.org/10.1109/tpel.2016.2631626"
+
+  - title: "High Light-Load Efficiency Power Conversion Scheme Using Integrated Bidirectional Buck Converter for Paralleled Server Power Supplies"
+    authors: "J. K. Kim, D. K. Yang, J. B. Lee, and J. Baek"
+    venue: "IEEE Transactions on Industrial Electronics"
+    year: 2017
+    month: 1
+    link: "https://doi.org/10.1109/tie.2016.2607682"
+
+  - title: "Resonant Capacitor On/Off Control of Half-Bridge Converter for High-Efficiency Server Power Supply"
+    authors: "J. B. Lee, J. K. Kim, J. Baek, J. H. Kim, and G. W. Moon"
+    venue: "IEEE Transactions on Industrial Electronics"
+    year: 2016
+    month: 9
+    link: "https://doi.org/10.1109/tie.2016.2558481"
+
+  - title: "A Digital Phase Leading Filter Current Compensation (PLFCC) Technique for CCM Boost PFC Converter to Improve PF in High Line Voltage and Light Load Conditions"
+    authors: "H. S. Youn, J. B. Lee, J. Baek, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2016
+    month: 9
+    link: "https://doi.org/10.1109/tpel.2015.2489204"
+
+  - title: "Battery Impedance Analysis Considering DC Component in Sinusoidal Ripple-Current Charging"
+    authors: "S. Y. Cho, I. O. Lee, J. Baek, and G. W. Moon"
+    venue: "IEEE Transactions on Industrial Electronics"
+    year: 2016
+    month: 3
+    link: "https://doi.org/10.1109/tie.2015.2497661"
+
+  - title: "A Digital Predictive Peak Current Control for Power Factor Correction With Low-Input Current Distortion"
+    authors: "H. S. Youn, J. S. Park, K. B. Park, J. Baek, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2016
+    month: 1
+    link: "https://doi.org/10.1109/tpel.2015.2417194"
+
+  - title: "Integrated Asymmetrical Half-Bridge Zeta (AHBZ) Converter for DC/DC Stage of LED Driver with Wide Output Voltage Range and Low Output Current"
+    authors: "J. Baek, J. K. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
+    venue: "IEEE Transactions on Industrial Electronics"
+    year: 2015
+    month: 12
+    link: "https://doi.org/10.1109/tie.2015.2454486"
+
+  - title: "A High-Efficiency PFM Half-Bridge Converter Utilizing a Half-Bridge LLC Converter Under Light Load Conditions"
+    authors: "J. B. Lee, J. K. Kim, J. H. Kim, J. Baek, and G. W. Moon"
+    venue: "IEEE Transactions on Power Electronics"
+    year: 2015
+    month: 9
+    link: "https://doi.org/10.1109/tpel.2014.2365625"
+
+conferences:
+
+  - title: "A Series-Stacked Resonant Electrical Variable Capacitor for RF Impedance Matching Systems"
+    authors: "Chaeyoung Moon, Doyeon Eom, Seongjun Kim, Jaeil Baek"
+    venue: "IEEE Energy Conversion Congress and Exposition (ECCE)"
+    year: 2026
+    month: 10
+    link: "https://koasas.kaist.ac.kr/handle/10203/347480"
+
+  - title: "A Half-Bridge Converter with Coupled Inductor for Electrical Power Systems in Satellites"
+    authors: "Seongjun Kim, Dongmin Choi, Kahee Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597462"
+
+  - title: "Zero Voltage Switching Technique Using Synchronous Rectifier Control of PWM LLC Resonant Converter for Light Load Efficiency"
+    authors: "Yeonghun Jeong, Dongmin Choi, Taewoo Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11596680"
+
+  - title: "A New Full-Bridge Buck-Boost Converter with Coupled-Inductor for EV Solar Roof Application"
+    authors: "Kahee Kim, Dongmin Choi, Seongjun Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597223"
+
+  - title: "Fully Integrated Voltage Regulators (FIVRs) with Package In-Situ Coupled CoaxMIL Inductor for High Power Density Microprocessor Applications"
+    authors: "J. Baek, B. Choi, S. Kulasekaran, H. Do, B. C. Marin, J. I. Chavarria, L. E. Wojewoda, and K. Radhakrishnan"
+    venue: "IEEE Applied Power Electronics Conference (APEC)"
+    year: 2025
+    month: 3
+    link: "https://doi.org/10.1109/apec48143.2025.10977257"
+
+  - title: "CoaxMIL 2.0 – Next Generation Coaxial Magnetic Integrated Inductors for Higher Efficiency Fully Integrated Voltage Regulator"
+    authors: "B. Choi, J. Baek, B. C. Marin, S. Qu, S. Kulasekaran, J. I. Chavarria, L. E. Wojewoda, and K. Radhakrishnan"
+    venue: "IEEE Electronic Components and Technology Conference (ECTC)"
+    year: 2024
+    month: 5
+    link: "https://doi.org/10.1109/ectc51529.2024.00167"
+
+  - title: "Mini-LEGO: A 1.5-MHz 240-A 48-V-to-1-V CPU VRM with 8.4mm Height for Vertical Power Delivery"
+    authors: "Y. Elasser, J. Baek, K. Radhakrishnan, H. Gan, J. Douglas, V. De, S. Jiang, H. Krishnamurthy, X. Li, C. R. Sullivan, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference (APEC)"
+    year: 2023
+    month: 3
+    link: "https://doi.org/10.1109/apec43580.2023.10131163"
+    badges: ["Outstanding Presentation Award"]
+
+  - title: "An Auxiliary Circuit with a Flexible LC Resonant Tank for High-Efficiency and Low-Cost Totem-pole Boost Bridgeless Power-Factor Correction Converter"
+    authors: "S. Thurber, X. Zhang; Y. Jeon, and J. Baek"
+    venue: "IEEE Applied Power Electronics Conference (APEC)"
+    year: 2023
+    month: 3
+    link: "https://doi.org/10.1109/apec43580.2023.10131358"
+
+  - title: "A Flexible Lightweight 7.4 V Input 300 V to 1500 V Output Power Converter for an Untethered Modular Piezoelectric Soft Robot"
+    authors: "H. Cheng, Z. Zheng, P. Kumar, Y. Chen, J. Baek, B. Kim, S. Wagner, N. Verma, J. C. Sturm, and M. Chen"
+    venue: "IEEE Workshop on Control and Modeling of Power Electronics (COMPEL). Arbor"
+    year: 2023
+    month: 6
+    link: "https://doi.org/10.1109/compel52896.2023.10221022"
+
+  - title: "Vertical Stacked 48V-1V LEGO-PoL CPU Voltage Regulator with 1A/mm2 Current Density"
+    authors: "Y. Elasser, J. Baek, K. Radhakrishnan, H. Gan, J. Douglas, H. Krishnamurthy, X. Li, S. Jiang, C. R. Sullivan, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference (APEC)"
+    year: 2022
+    month: 3
+    link: "https://doi.org/10.1109/apec43599.2022.9773677"
+
+  - title: "Vertical Stacked 48V-1V Voltage Regulator for Ultra High Current Microprocessors"
+    authors: "J. Baek, Y. Elasser, and M. Chen"
+    venue: "Open Compute Project (OCP) Annual Symposium 2021"
+    year: 2021
+    month: 0
+    link: ""
+    badges: ["Best Paper Award", "Selected Oral Presentation"]
+
+  - title: "Current Balancing of Paralleled Switches in Resonant Converters with Multiphase Coupled Inductor"
+    authors: "Tanuj Sen, J. Baek, and M. Chen"
+    venue: "IEEE Workshop on Control and Modelling of Power Electronics (COMPEL)"
+    year: 2021
+    month: 11
+    link: "https://doi.org/10.1109/compel52922.2021.9646034"
+
+  - title: "3D LEGO-PoL: A 93.3% Efficient 48V-1.5V 450A Merged-Two-Stage Hybrid Switched-Capacitor Converter with 3D Vertical Coupled Inductors"
+    authors: "J. Baek, Y. Elasser, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    year: 2021
+    month: 6
+    link: "https://doi.org/10.1109/apec42165.2021.9487080"
+
+  - title: "Modeling and Design of Vertical Multiphase Coupled Inductors with Inductance Dual Model"
+    authors: "Y. Elasser, J. Baek, C. R. Sullivan, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    year: 2021
+    month: 6
+    link: "https://doi.org/10.1109/apec42165.2021.9487344"
+
+  - title: "Inductance Dual Model and Control of Multiphase Coupled Inductor Buck Converter"
+    authors: "D. Zhou, Y. Elasser, J. Baek, Charles R. Sullivan, and M. Chen"
+    venue: "IEEE Workshop on Control and Modeling of Power Electronics (COMPEL)"
+    year: 2020
+    month: 11
+    link: "https://doi.org/10.1109/compel49091.2020.9265774"
+
+  - title: "A Merged-Two-Stage LEGO-PoL Converter with Coupled Inductor for Vertical Power Delivery"
+    authors: "Y. Elasser, J. Baek, and M. Chen"
+    venue: "IEEE Energy Conversion Congress and Exposition (ECCE)"
+    year: 2020
+    month: 10
+    link: "https://doi.org/10.1109/ecce44975.2020.9236294"
+
+  - title: "LEGO-PoL: A 48V-1.5V 300A Merged-Two-Stage Hybrid Converter for Ultra-High-Current Microprocessor"
+    authors: "J. Baek, Ping Wang, Y. Elasser, Y. Chen, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    year: 2020
+    month: 3
+    link: "https://doi.org/10.1109/apec39645.2020.9124564"
+
+  - title: "LEGO-Boost: A Merged-Two-Stage Resonant-Switched-Capacitor Converter with High Voltage Conversion Ratio"
+    authors: "Y. Chen, J. Baek, and M. Chen"
+    venue: "IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    year: 2020
+    month: 3
+    link: "https://doi.org/10.1109/apec39645.2020.9124570"
+
+  - title: "LEGO-PoL: A Family of Extreme Performance Miniaturized Point-of-Load Converters for High Current Microprocessors"
+    authors: "J. Baek, Y. Elasser, and M. Chen"
+    venue: "Open Compute Project (OCP) Annual Symposium 2020"
+    year: 2020
+    month: 0
+    link: ""
+    badges: ["Selected Oral Presentation"]
+
+  - title: "A Reverse-Feeding Hold-up Time Strategy for Two-Stage Grid-Interface PFC with a Rectifier-Coupled Boost Inductor"
+    authors: "J. Baek, G. W. Moon, and M. Chen"
+    venue: "IEEE Energy Conversion Congress and Exposition (ECCE)"
+    year: 2019
+    month: 9
+    link: "https://doi.org/10.1109/ecce.2019.8912234"
+    badges: ["Jovanovic Memorial Session"]
+
+  - title: "LEGO-PoL: A 93.1% 54V-1.5V 300A Merged-Two-Stage Hybrid Converter with a Linear Extendable Group Operated Point-of-Load (LEGO-PoL) Architecture"
+    authors: "J. Baek, P. Wang, S. Jiang, and M. Chen"
+    venue: "IEEE Workshop on Control and Modeling of Power Electronics (COMPEL)"
+    year: 2019
+    month: 6
+    link: "https://doi.org/10.1109/compel.2019.8769631"
+
+  - title: "Turbo-MMC: Minimizing the Submodule Capacitor Size in Modular Multilevel Converter with a Matrix Charger Balancer"
+    authors: "Y. Chen, Y. Elasser, P. Wang, J. Baek, and M. Chen"
+    venue: "IEEE Workshop on Control and Modeling of Power Electronics (COMPEL)"
+    year: 2019
+    month: 6
+    link: "https://doi.org/10.1109/compel.2019.8769606"
+
+  - title: "A Dual Half-Bridge LLC Resonant Converter with Reduced Output Current Ripple for Wide Output Voltage Range Application"
+    authors: "K. W. Kim, J. Baek, J. S. Kim, M. S. Lee, and G. W. Moon"
+    venue: "IEEE International Conference on Power Electronics and ECCE Asia (ECCE-Asia)"
+    year: 2019
+    month: 5
+    link: "https://doi.org/10.23919/icpe2019-ecceasia42246.2019.8797279"
+
+  - title: "High Efficiency and High Power Density Weinberg Converter Reducing Conduction Loss and Output Ripple for Space Applications"
+    authors: "D. K. Kim, Y. Jeong, J. Baek, J. E. Park, C. W. Lim, and G. W. Moon"
+    venue: "IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    year: 2019
+    month: 3
+    link: "https://doi.org/10.1109/apec.2019.8722146"
+
+  - title: "Dual-Half-Bridge LLC Resonant Converter with Hybrid-Secondary-Rectifier (HSR) for Wide-Output-Voltage Applications"
+    authors: "J. Baek, C. E. Kim, K. W. Kim, M. S. Lee, and G. W. Moon"
+    venue: "IEEE International Power Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2018
+    month: 5
+    link: "https://doi.org/10.23919/ipec.2018.8507956"
+
+  - title: "A New Standby Integrated with Boost PFC Converter for Server Power Supply"
+    authors: "J. Baek, J. K. Kim, J. B. Lee, M. H. Park, and G. W. Moon"
+    venue: "IEEE International Power Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2018
+    month: 5
+    link: "https://doi.org/10.23919/ipec.2018.8507766"
+
+  - title: "A Zero-Voltage-Switching Totem-pole Bridgeless Boost Power Factor Correction Rectifier having Minimized Conduction Losses"
+    authors: "Y. D. Lee, C. E. Kim, J. Baek, D. K. Kim, and G. W. Moon"
+    venue: "IEEE International Power Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2018
+    month: 5
+    link: "https://doi.org/10.23919/ipec.2018.8507384"
+
+  - title: "ZVS Interleaved Totem-pole Bridgeless PFC Converter with Phase-Shift Control"
+    authors: "M. H. Park, J. Baek, J. K. Han, C. Y. Lim, and G. W. Moon"
+    venue: "IEEE International Power Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2018
+    month: 5
+    link: "https://doi.org/10.23919/ipec.2018.8507373"
+
+  - title: "Analysis for High-frequency LLC Resonant Converter with Planar Transformer at Light-Load Condition"
+    authors: "K. W. Kim, J. Baek, Y. Jeong, K. M. Kim, and G. W. Moon"
+    venue: "IEEE International Power Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2018
+    month: 5
+    link: "https://doi.org/10.23919/ipec.2018.8507742"
+
+  - title: "PWM Half-Bridge Zeta Converter Utilizing Resonant Technique for Reduced Peak Current"
+    authors: "J. Baek, J. B. Lee, K. W. Kim, J. K. Han, J. S. Lee, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992086"
+
+  - title: "Improved Three Switch-Active Calmp Forward Converter with Low Switching Loss"
+    authors: "C. E. Kim, J. B. Lee, J. Baek, H. S. Youn, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992050"
+
+  - title: "An Improved Current Compensation Method for High PF and Low THD in Digital Boost Power Factor Corrector"
+    authors: "M. H. Park, C. O. Yeon, J. Baek, Y. Jeong, J. S. Park, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992189"
+
+  - title: "A Simple THD Improving Method for CCM Boost PFC Converter Under Mixed Conduction Mode Operation"
+    authors: "J. K. Han, J. Baek, Y. Jeong, C. O. Yeon, C. E. Kim, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992083"
+
+  - title: "Three-Switch LLC Resonant Converter for High Efficiency Adapter with Universal Input Voltage"
+    authors: "J. S. Lee, J. W. Choi, J. Baek, C. O. Yeon, C. E. Kim, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992194"
+
+  - title: "Novel Multi-Coil Resonator Design for Wireless Power Transfer through Reinforced Concrete Structure with Rebar Array"
+    authors: "Y. J. Jang, J. K. Han, J. Baek, J. M. Kim, H. Sohn, and G. W. Moon"
+    venue: "IEEE International Future Energy Electronics Conference and ECCE Asia (ECCE-Asia)"
+    year: 2017
+    month: 6
+    link: "https://doi.org/10.1109/ifeec.2017.7992400"
+
+  - title: "A New Efficient Hold-Up Time Compensation Method for High Efficiency DC/DC Stage"
+    authors: "J. Baek, J. K. Kim, J. B. Lee, H. S. Youn, B. Kang, and G. W. Moon"
+    venue: "IEEE International Power Electronics and Motion Control Conference and ECCE Asia (ECCE-Asia)"
+    year: 2016
+    month: 5
+    link: "https://doi.org/10.1109/ipemc.2016.7512695"
+
+  - title: "Asymmetrical Half-Bridge Converter with Reduced DC-offset Current in Transformer"
+    authors: "J. Baek, C. H. Yu, J. W. Choi, Y. Jeong, and G. W. Moon"
+    venue: "IEEE International Power Electronics and Motion Control Conference and ECCE Asia (ECCE-Asia)"
+    year: 2016
+    month: 5
+    link: "https://doi.org/10.1109/ipemc.2016.7512648"
+
+  - title: "Interleaved Active Clamp Forward Converter with Additional Series-Connected Secondary Windings for Wide Input and High Current Output Applications"
+    authors: "H. S. Youn, J. Baek, S. W. Jwa, J. K. Han, J. K. Kim, and G. W. Moon"
+    venue: "IEEE International Power Electronics and Motion Control Conference and ECCE Asia (ECCE-Asia)"
+    year: 2016
+    month: 5
+    link: "https://doi.org/10.1109/ipemc.2016.7512784"
+
+  - title: "A High Power Density and High Power Factor Cascade Buck-Boost PFC under Expanded High Line Voltage"
+    authors: "B. Kang, C. E. Kim, J. Baek, D. K. Kim, and G. W. Moon"
+    venue: "IEEE Transportation Electrification Conference and Expo"
+    year: 2016
+    month: 6
+    link: "https://doi.org/10.1109/itec-ap.2016.7513022"
+
+  - title: "Half Bridge LLC Resonant Converter with High Voltage Gain for Single Phase AC/DC Power System"
+    authors: "Y. Jeong, J. Baek, J. W. Choi, and G. W. Moon"
+    venue: "IEEE Transportation Electrification Conference and Expo"
+    year: 2016
+    month: 6
+    link: "https://doi.org/10.1109/itec-ap.2016.7513018"
+
+  - title: "Gate Driving Method for Synchronous Rectifiers in Phase-Shifted Full-Bridge Converter"
+    authors: "J. Baek, C. E. Kim, J. B. Lee, and G. W. Moon"
+    venue: "IEEE International Conference on Power Electronics and ECCE Asia (ECCE-Asia)"
+    year: 2015
+    month: 6
+    link: "https://doi.org/10.1109/icpe.2015.7167867"
+
+  - title: "A Digital Leading Phase Current Reduction (LPCR) Technique for CCM Boost PFC in Light Load Conditions"
+    authors: "H. S. Youn, J. B. Lee, J. Baek, J. W. Kim, C. O. Yeon, and G. W. Moon"
+    venue: "IEEE International Conference on Power Electronics and ECCE Asia (ECCE-Asia)"
+    year: 2015
+    month: 6
+    link: "https://doi.org/10.1109/icpe.2015.7167909"
+
+  - title: "A Strategic Control Scheme of Phase-Shift Full Bridge Converter for Improving Light-Load Efficiency in Server Power System"
+    authors: "Y. Jeong, J. W. Kim, C. Y. Lim, D. K. Kim, J. Baek, and G. W. Moon"
+    venue: "IEEE International Conference on Power Electronics and ECCE Asia (ECCE-Asia)"
+    year: 2015
+    month: 6
+    link: "https://doi.org/10.1109/icpe.2015.7167830"
+
+  - title: "A High Efficiency Half-Bridge LLC Converter with Simple Hold-up Compensation Circuit"
+    authors: "J. B. Lee, J. Baek, H. S. Youn, C. O. Yeon, C. Y. Lim, and G. W. Moon"
+    venue: "IEEE International Conference on Power Electronics and ECCE Asia (ECCE-Asia)"
+    year: 2015
+    month: 6
+    link: "https://doi.org/10.1109/icpe.2015.7167791"

@@ -1,7 +1,9 @@
+> **보관용 (2026-12-22부터 사용하지 않음).** 뉴스·과제·논문 내용은 이제 구글 시트가 아니라 저장소의 `_data/` 폴더에서 관리합니다. 루트의 README.md를 보세요. 아래는 예전 구글 시트 + Apps Script 방식의 기록입니다.
+
 # Fast News page
 
 `news/index.html` is the News block for the Google Site (Insert → Embed → By URL:
-https://hoonjoon0501.github.io/IPC_Lab/news/). It shows news at once and refreshes from the sheet.
+https://kaistipc-alt.github.io/IPC_Lab_Homepage/news/). It shows news at once and refreshes from the sheet.
 
 - Data: Google Sheet "IPC Lab 뉴스 관리", tab 뉴스관리 (unchanged). Apps Script "IPC Lab News" serves it as JSON at `?type=news` (`News-feed.gs`).
 - Load order: the list this browser saw last time (localStorage), else the copy built into the page; then the live list from `?type=news` (about 2 s) replaces it unless the reader has already clicked.

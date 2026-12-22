@@ -1,6 +1,21 @@
 (function () {
   'use strict';
-  const FEED = 'https://script.google.com/macros/s/AKfycbwNoBz6CV-hy7kZjFKRyhjerlrpG4nm5H89jLuc-ZBmju-F5C6c2HOVDi-XXwvABpcv/exec?type=publications&images=deferred';
+  // Publication list: _data/publications.yml in this repository, published by GitHub Pages as data/publications.json.
+  // To add or edit a paper, change _data/publications.yml (see README.md). No code change is needed.
+  const FEED = '../data/publications.json';
+  // Turn {journals:[...], conferences:[...]} from the YAML file into the list this page draws.
+  function fromFile(data){
+    const list=[];
+    [['journals','저널'],['conferences','학회']].forEach(([key,kind])=>{
+      (Array.isArray(data&&data[key])?data[key]:[]).forEach(p=>{
+        if(!p||typeof p.title!=='string')return;
+        const month=Number(p.month)||0,year=Number(p.year)||0;
+        const image=typeof p.image==='string'&&/^[\w\-./]+\.(png|jpe?g|gif|webp)$/i.test(p.image)&&!p.image.includes('..')?new URL('../'+p.image.replace(/^\/+/,''),location.href).href:'';
+        list.push({kind,year:String(year||''),order:month?year*100+month:0,title:p.title,authors:String(p.authors||''),venue:String(p.venue||''),link:String(p.link||''),badges:Array.isArray(p.badges)?p.badges.map(String):(p.badges?[String(p.badges)]:[]),image});
+      });
+    });
+    return list;
+  }
   const TYPE_LABELS = {'저널':'Journal','학회':'Conference'};
   function safeLink(value) { try { const u=new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
   function safeImage(value) { return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'') ? value : (safeLink(value).startsWith('https://') ? safeLink(value) : ''); }
@@ -37,7 +52,7 @@
     return items.filter(p=>p.kind===type && (!year || (year==='archive' ? +p.year>=2015 && +p.year<=2021 : String(p.year)===year)) && (!venue || venueGroup(p.venue)===venue) && (!highlighted || p.badges.length) && (!search || [p.title,p.authors,p.venue,...p.badges].join(' ').toLowerCase().includes(search)))
       .sort(newestFirst);
   }
-  if(typeof module==='object' && module.exports){module.exports={safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS};return;}
+  if(typeof module==='object' && module.exports){module.exports={fromFile,safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS};return;}
   const $=id=>document.getElementById(id);
   let items=[],type='저널',year='',pending=false,lastContent='';
   const imageLoader=PublicationImages.createImageLoader(FEED),imageQueue=[],queuedImages=new WeakSet();
@@ -117,14 +132,14 @@
     if(pending)return;pending=true;$('refresh').disabled=true;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
     try{
-      const response=await fetch(FEED+'&_='+Date.now(),{cache:'no-store',signal:controller.signal});
-      if(!response.ok)throw new Error('Request failed');const data=await response.json();
-      if(data.error || !Array.isArray(data.publications))throw new Error('Feed unavailable');
+      const response=await fetch(FEED,{cache:'no-cache',signal:controller.signal});
+      if(!response.ok)throw new Error('Request failed');const data={publications:fromFile(await response.json())};
+      if(!data.publications.length)throw new Error('Feed unavailable');
       const signature=JSON.stringify(data.publications);
       if(forceImages)imageLoader.invalidate(data.publications);
       if(signature!==lastContent || forceImages){items=numberPublications(data.publications.filter(p=>TYPE_LABELS[p.kind] && typeof p.title==='string').map(p=>({...p,authors:String(p.authors||''),badges:Array.isArray(p.badges)?p.badges:[]})));lastContent=signature;renderYears();renderVenues();render();}
       else queueImages();
-      $('connection').textContent='';$('updated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      $('connection').textContent='';
     }catch(error){$('connection').textContent='Publications could not be refreshed. Please try Refresh.';$('results').setAttribute('aria-busy','false');if(!lastContent)$('result-count').textContent='Connection unavailable';}
     finally{clearTimeout(timer);pending=false;$('refresh').disabled=false;}
   }
@@ -136,6 +151,6 @@
     roster.querySelectorAll('.member-name').forEach(e=>labAuthors.add(authorKey(e.textContent.trim())));
     if(items.length)render();
   }).catch(()=>{});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){drainImages();refresh();}});
-  setInterval(()=>{if(!document.hidden)refresh();},30000);refresh();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainImages();});
+  refresh();
 })();
