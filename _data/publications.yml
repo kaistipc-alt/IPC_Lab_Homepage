@@ -11,6 +11,7 @@ journals:
     year: 2025
     month: 1
     link: "https://doi.org/10.33961/jecst.2024.00969"
+    image: "publications/images/2025-reverse-pulse-charging-method-lithium.png"
 
   - title: "Mini-LEGO CPU Voltage Regulator"
     authors: "Y. Elasser, J. Baek, K. Radhakrishnan, H. Gan, J. Douglas, H. K. Krishnamurthy, X. Li, S. Jiang, V. De, C. R. Sullivan, and M. Chen"
@@ -18,6 +19,7 @@ journals:
     year: 2024
     month: 3
     link: "https://doi.org/10.1109/tpel.2023.3337171"
+    image: "publications/images/2024-mini-lego-cpu-voltage-regulator.png"
 
   - title: "Circuits and Magnetics co-Design for Ultra-thin Vertical Power Delivery: A Snapshot Review"
     authors: "Y. Elasser, H. Li, P. Wang, J. Baek, K. Radhakrishnan, S. Jiang, H. Gan, X. Zhang, D. Giuliano, and M. Chen"
@@ -25,6 +27,7 @@ journals:
     year: 2023
     month: 12
     link: "https://doi.org/10.1557/s43580-023-00724-w"
+    image: "publications/images/2023-circuits-magnetics-co-design-ultra.png"
 
   - title: "MIPS: Multiphase Integrated Planar Symmetric Coupled Inductor for Ultrathin VRM"
     authors: "J. Baek, Y. Elasser, and M. Chen"
@@ -32,6 +35,7 @@ journals:
     year: 2023
     month: 5
     link: "https://doi.org/10.1109/tpel.2023.3236152"
+    image: "publications/images/2023-mips-multiphase-integrated-planar-symmetric.png"
 
   - title: "Matrix Coupled All-in-One Magnetics for PWM Power Conversion"
     authors: "P. Wang, D. Zhou, Y. Elasser, J. Baek, and M. Chen"
@@ -40,6 +44,7 @@ journals:
     month: 12
     link: "https://doi.org/10.1109/tpel.2022.3194418"
     badges: ["Highlighted Paper"]
+    image: "publications/images/2022-matrix-coupled-all-one-magnetics.png"
 
   - title: "Vertical Stacked LEGO-PoL CPU Voltage Regulator"
     authors: "J. Baek, Y. Elasser, K. Radhakrishnan, H. Gan, J. Douglas, H. K. Krishnamurthy, X. Li, S. Jiang, C. R. Sullivan, and M. Chen"
@@ -48,6 +53,7 @@ journals:
     month: 6
     link: "https://doi.org/10.1109/tpel.2021.3135386"
     badges: ["1st Prize Paper Award", "Highlighted Paper"]
+    image: "publications/images/2022-vertical-stacked-lego-pol-cpu.png"
 
   - title: "Frequency-Variable Resonant Self-Heating Technique for Lithium-Ion Batteries at Low Temperature"
     authors: "S. H. Ha, J. Lee, H. Yoon, T. R. Park, J. Baek, J. S. Kim, and G. W. Moon"
@@ -55,6 +61,7 @@ journals:
     year: 2022
     month: 8
     link: "https://doi.org/10.1109/taes.2022.3151322"
+    image: "publications/images/2022-frequency-variable-resonant-self-heating.png"
 
   - title: "Reluctance-Based Dynamic Models for Multiphase Coupled Inductor Buck Converters"
     authors: "Z. Daniel, E. Youssef, J. Baek, and M. Chen"
@@ -62,6 +69,7 @@ journals:
     year: 2022
     month: 2
     link: "https://doi.org/10.1109/tpel.2021.3105085"
+    image: "publications/images/2022-reluctance-based-dynamic-models-multiphase.png"
 
   - title: "High-Efficiency LLC Resonant Converter with Reconfigurable Voltage Multiplying Rectifier (RVMR) for Wide Output Voltage Applications"
     authors: "J. Baek, K. W Kim, H. S. Youn, and C. E. Kim"
@@ -69,6 +77,7 @@ journals:
     year: 2021
     month: 7
     link: "https://doi.org/10.1109/tpel.2020.3047005"
+    image: "publications/images/2021-high-efficiency-llc-resonant-converter.png"
 
   - title: "A Reconfigurable Totem-pole PFC Rectifier With Light Load Optimization Control Strategy And Soft-switching Capability"
     authors: "Y. D. Lee, G. W. Moon, J. Baek, and C. E. Kim"
@@ -76,6 +85,7 @@ journals:
     year: 2021
     month: 4
     link: "https://doi.org/10.1109/tpel.2020.3019085"
+    image: "publications/images/2021-reconfigurable-totem-pole-pfc-rectifier.png"
 
   - title: "Three-Switch LLC Resonant Converter for High-Efficiency Adapter with Universal Input Voltage"
     authors: "C. E. Kim, J. Baek, and J. B. Lee"
@@ -83,6 +93,7 @@ journals:
     year: 2021
     month: 1
     link: "https://doi.org/10.1109/tpel.2020.3002383"
+    image: "publications/images/2021-three-switch-llc-resonant-converter.png"
 
   - title: "Effective Hold-up Time Extension Method using Fan Control in Server Power Systems"
     authors: "J. Baek, J. B. Lee, and J. K. Kim"
@@ -90,6 +101,7 @@ journals:
     year: 2020
     month: 7
     link: "https://doi.org/10.1109/tie.2019.2934032"
+    image: "publications/images/2020-effective-hold-up-time-extension.png"
 
   - title: "Semiresonant Half-Bridge Zeta Converter with Reduced Turn-off Currents for High Efficiency Power Supply"
     authors: "J. Baek, C. E. Kim, and J. B. Lee"
@@ -97,6 +109,7 @@ journals:
     year: 2020
     month: 5
     link: "https://doi.org/10.1109/tpel.2019.2943027"
+    image: "publications/images/2020-semiresonant-half-bridge-zeta-converter.png"
 
   - title: "An Interleaved Totem-pole Bridgeless Boost PFC Converter with Soft-Switching Capability Adopting Phase-Shifting Control"
     authors: "M. H. Park, J. Baek, Y. Jeong, and G. W. Moon"
@@ -104,6 +117,7 @@ journals:
     year: 2019
     month: 11
     link: "https://doi.org/10.1109/tpel.2019.2900342"
+    image: "publications/images/2019-interleaved-totem-pole-bridgeless-boost.gif"
 
   - title: "A New Standby Structure Integrated with Boost PFC Converter for Server Power Supply"
     authors: "J. Baek, J. K. Kim, J. B. Lee, M. H. Park, and G. W. Moon"
@@ -111,6 +125,7 @@ journals:
     year: 2019
     month: 6
     link: "https://doi.org/10.1109/tpel.2018.2871138"
+    image: "publications/images/2019-new-standby-structure-integrated-boost.gif"
 
   - title: "Improved Three Switch-Active Clamp Forward Converter With Low Switching and Conduction Losses"
     authors: "C. E. Kim, J. Baek, and J. B. Lee"
@@ -118,6 +133,7 @@ journals:
     year: 2019
     month: 6
     link: "https://doi.org/10.1109/tpel.2018.2866761"
+    image: "publications/images/2019-improved-three-switch-active-clamp.gif"
 
   - title: "Interleaved Active Clamp Forward Converter Adopting Additional Series-Connected Secondary Windings for Wide Input and High Current Output Applications"
     authors: "H. S. Youn, J. Baek, and J. K. Kim"
@@ -125,6 +141,7 @@ journals:
     year: 2019
     month: 5
     link: "https://doi.org/10.1109/TPEL.2018.2859259"
+    image: "publications/images/2019-interleaved-active-clamp-forward-converter.gif"
 
   - title: "A New Zero-Voltage Switching Half-Bridge Converter With Reduced Primary Conduction And Snubber Losses In Wide-Input-Voltage Applications"
     authors: "J. B. Lee, J. Baek, and J. K. Kim"
@@ -132,6 +149,7 @@ journals:
     year: 2018
     month: 12
     link: "https://doi.org/10.1109/tpel.2018.2799726"
+    image: "publications/images/2018-new-zero-voltage-switching-half.gif"
 
   - title: "A Simple SR Gate Driving Circuit with Reduced Gate Driving Loss for Phase-Shifted Full-Bridge Converter"
     authors: "J. Baek, C. E. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
@@ -139,6 +157,7 @@ journals:
     year: 2018
     month: 11
     link: "https://doi.org/10.1109/tpel.2018.2789340"
+    image: "publications/images/2018-simple-sr-gate-driving-circuit.gif"
 
   - title: "High-Efficiency Single-Stage LLC Resonant Converter for Wide-Input-Voltage Range"
     authors: "C. E. Kim, J. Baek, and J. B. Lee"
@@ -146,6 +165,7 @@ journals:
     year: 2018
     month: 9
     link: "https://doi.org/10.1109/tpel.2017.2772443"
+    image: "publications/images/2018-high-efficiency-single-stage-llc.gif"
 
   - title: "Analysis on Synchronous Rectifier Control to Improve Regulation Capability of High-Frequency LLC Resonant Converter"
     authors: "K. W. Kim, H. S. Youn, J. Baek, Y. Jeong, and G. W. Moon"
@@ -153,6 +173,7 @@ journals:
     year: 2018
     month: 8
     link: "https://doi.org/10.1109/tpel.2017.2760902"
+    image: "publications/images/2018-analysis-synchronous-rectifier-control-improve.gif"
 
   - title: "A Boost PFC Stage Utilized as Half-Bridge Converter for High-Efficiency DC-DC Stage in Power Supply Unit"
     authors: "J. Baek, J. K. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
@@ -160,6 +181,7 @@ journals:
     year: 2017
     month: 10
     link: "https://doi.org/10.1109/tpel.2016.2631626"
+    image: "publications/images/2017-boost-pfc-stage-utilized-as.png"
 
   - title: "High Light-Load Efficiency Power Conversion Scheme Using Integrated Bidirectional Buck Converter for Paralleled Server Power Supplies"
     authors: "J. K. Kim, D. K. Yang, J. B. Lee, and J. Baek"
@@ -167,6 +189,7 @@ journals:
     year: 2017
     month: 1
     link: "https://doi.org/10.1109/tie.2016.2607682"
+    image: "publications/images/2017-high-light-load-efficiency-power.gif"
 
   - title: "Resonant Capacitor On/Off Control of Half-Bridge Converter for High-Efficiency Server Power Supply"
     authors: "J. B. Lee, J. K. Kim, J. Baek, J. H. Kim, and G. W. Moon"
@@ -174,6 +197,7 @@ journals:
     year: 2016
     month: 9
     link: "https://doi.org/10.1109/tie.2016.2558481"
+    image: "publications/images/2016-resonant-capacitor-off-control-half.gif"
 
   - title: "A Digital Phase Leading Filter Current Compensation (PLFCC) Technique for CCM Boost PFC Converter to Improve PF in High Line Voltage and Light Load Conditions"
     authors: "H. S. Youn, J. B. Lee, J. Baek, and G. W. Moon"
@@ -181,6 +205,7 @@ journals:
     year: 2016
     month: 9
     link: "https://doi.org/10.1109/tpel.2015.2489204"
+    image: "publications/images/2016-digital-phase-leading-filter-current.gif"
 
   - title: "Battery Impedance Analysis Considering DC Component in Sinusoidal Ripple-Current Charging"
     authors: "S. Y. Cho, I. O. Lee, J. Baek, and G. W. Moon"
@@ -188,6 +213,7 @@ journals:
     year: 2016
     month: 3
     link: "https://doi.org/10.1109/tie.2015.2497661"
+    image: "publications/images/2016-battery-impedance-analysis-considering-dc.gif"
 
   - title: "A Digital Predictive Peak Current Control for Power Factor Correction With Low-Input Current Distortion"
     authors: "H. S. Youn, J. S. Park, K. B. Park, J. Baek, and G. W. Moon"
@@ -195,6 +221,7 @@ journals:
     year: 2016
     month: 1
     link: "https://doi.org/10.1109/tpel.2015.2417194"
+    image: "publications/images/2016-digital-predictive-peak-current-control.gif"
 
   - title: "Integrated Asymmetrical Half-Bridge Zeta (AHBZ) Converter for DC/DC Stage of LED Driver with Wide Output Voltage Range and Low Output Current"
     authors: "J. Baek, J. K. Kim, J. B. Lee, H. S. Youn, and G. W. Moon"
@@ -202,6 +229,7 @@ journals:
     year: 2015
     month: 12
     link: "https://doi.org/10.1109/tie.2015.2454486"
+    image: "publications/images/2015-integrated-asymmetrical-half-bridge-zeta.gif"
 
   - title: "A High-Efficiency PFM Half-Bridge Converter Utilizing a Half-Bridge LLC Converter Under Light Load Conditions"
     authors: "J. B. Lee, J. K. Kim, J. H. Kim, J. Baek, and G. W. Moon"
@@ -209,6 +237,7 @@ journals:
     year: 2015
     month: 9
     link: "https://doi.org/10.1109/tpel.2014.2365625"
+    image: "publications/images/2015-high-efficiency-pfm-half-bridge.gif"
 
 conferences:
 
