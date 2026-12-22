@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   // Publication list: _data/publications.yml in this repository, published by GitHub Pages as data/publications.json.
-  // To add or edit a paper, change _data/publications.yml (see README.md). No code change is needed.
+  // That file is generated from the Google Sheet (see README.md). No code change is needed.
   const FEED = '../data/publications.json';
   // Turn {journals:[...], conferences:[...]} from the YAML file into the list this page draws.
   function fromFile(data){

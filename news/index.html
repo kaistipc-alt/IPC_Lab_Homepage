@@ -148,14 +148,14 @@ html, body { margin: 0; padding: 0; background: #fff; }
 (() => {
   'use strict';
   // News list: _data/news.yml in this repository, published by GitHub Pages as data/news.json.
-  // To add or edit news, change _data/news.yml (see README.md). No code change is needed.
+  // That file is generated from the Google Sheet (see README.md). No code change is needed.
   const FEED = '../data/news.json';
   const KEY = 'ipc-news:v2';
   // Turn the entries of _data/news.yml into the shape this page draws.
   const fromFile = list => ({ news: (Array.isArray(list) ? list : []).map((n, i) => {
     const item = { id: 'n' + i, date: String(n.date || ''), category: String(n.category || ''), title: String(n.title || ''), text: String(n.text || '') };
     if (n.image) item.image = { src: String(n.image), alt: n.image_alt || '' };
-    if (n.highlight === true) item.feature = { summary: n.summary || item.text, topic: item.category.toUpperCase(), headline: item.title, event: n.event || '', eventDetails: n.event_details || '' };
+    if (n.highlight === true) item.feature = { summary: n.summary || item.text, topic: n.topic || item.category.toUpperCase(), headline: n.headline || item.title, event: n.event || '', eventDetails: n.event_details || '' };
     return item;
   }) });
   const root = document.getElementById('ipc-news');

@@ -1,0 +1,54 @@
+# Copies the public rows of the Google Sheet "IPC Lab 뉴스 관리" into _data/ and publishes the site.
+# Runs every hour. To publish right away: Actions tab -> 구글 시트 반영 -> Run workflow.
+name: 구글 시트 반영
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '항목이 크게 줄었어도 반영 (시트에서 일부러 많이 지웠을 때만)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sheet-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install --quiet openpyxl==3.1.5
+      - name: Read the sheet
+        id: sync
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: python tools/sheet-sync/sync.py $FORCE
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          git add -A -- _data news publications research-area-v3/assets/partners
+          if git diff --cached --quiet; then
+            echo "바뀐 내용이 없습니다."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Sync from Google Sheet: $MESSAGE"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # A push made with the workflow token does not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
