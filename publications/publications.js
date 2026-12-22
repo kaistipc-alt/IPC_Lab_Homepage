@@ -20,6 +20,11 @@
   function safeLink(value) { try { const u=new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
   function safeImage(value) { return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'') ? value : (safeLink(value).startsWith('https://') ? safeLink(value) : ''); }
   const YEAR_OPTIONS = [['','All years'],...['2026','2025','2024','2023','2022'].map(y=>[y,y]),['archive','2015–2021']];
+  // Year buttons follow the data: every year from 2022 that has a paper (so 2027 appears by itself), then the 2015–2021 archive.
+  function yearOptions(items){
+    const years=[...new Set(items.map(p=>Number(p.year)).filter(y=>y>=2022))].sort((a,b)=>b-a).map(String);
+    return years.length?[['','All years'],...years.map(y=>[y,y]),['archive','2015–2021']]:YEAR_OPTIONS;
+  }
   function venueGroup(value) {
     if(/ECCE[ -]Asia/i.test(value))return 'ECCE-Asia';
     if(/Applied Power Electronics Conference|\bAPEC\b/i.test(value))return 'APEC';
@@ -52,7 +57,7 @@
     return items.filter(p=>p.kind===type && (!year || (year==='archive' ? +p.year>=2015 && +p.year<=2021 : String(p.year)===year)) && (!venue || venueGroup(p.venue)===venue) && (!highlighted || p.badges.length) && (!search || [p.title,p.authors,p.venue,...p.badges].join(' ').toLowerCase().includes(search)))
       .sort(newestFirst);
   }
-  if(typeof module==='object' && module.exports){module.exports={fromFile,safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS};return;}
+  if(typeof module==='object' && module.exports){module.exports={fromFile,safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS,yearOptions};return;}
   const $=id=>document.getElementById(id);
   let items=[],type='저널',year='',pending=false,lastContent='';
   const imageLoader=PublicationImages.createImageLoader(FEED),imageQueue=[],queuedImages=new WeakSet();
@@ -82,7 +87,7 @@
   function element(tag, className, text) {const e=document.createElement(tag); if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
   function card(p) {
     const article=element('article','paper-card');
-    const src=safeImage(p.image);
+    const src=safeImage(p.image)||(typeof p.image==='string'&&p.image.startsWith(location.origin+'/')?p.image:'');
     const deferred=Number.isInteger(p.imageRow) && p.imageRow>=2 && /^[a-f0-9]{64}$/.test(p.imageKey||'');
     if(src || deferred){
       article.classList.add('has-image');const figure=element('figure','paper-figure'),img=element('img');
@@ -109,7 +114,7 @@
   }
   function renderYears(){
     $('years').replaceChildren();
-    YEAR_OPTIONS.forEach(([value,label])=>{const button=element('button','',label);button.type='button';button.dataset.year=value;button.setAttribute('aria-pressed',String(value===year));$('years').append(button);});
+    yearOptions(items.filter(p=>p.kind===type)).forEach(([value,label])=>{const button=element('button','',label);button.type='button';button.dataset.year=value;button.setAttribute('aria-pressed',String(value===year));$('years').append(button);});
   }
   function renderVenues(){
     $('venue-label').textContent=type==='학회'?'Conference':'Journal';
