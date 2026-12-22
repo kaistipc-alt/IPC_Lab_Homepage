@@ -150,6 +150,10 @@ html, body { margin: 0; padding: 0; background: #fff; }
   // News list: _data/news.yml in this repository, published by GitHub Pages as data/news.json.
   // That file is generated from the Google Sheet (see README.md). No code change is needed.
   const FEED = '../data/news.json';
+  // The public rows of the same sheet, read directly (Apps Script "IPC Lab News"). Checked every 30 s, so an edit
+  // shows without waiting for the copy in the repository. When it does not answer, the page keeps what it has.
+  const SHEET = 'https://script.google.com/macros/s/AKfycbwNoBz6CV-hy7kZjFKRyhjerlrpG4nm5H89jLuc-ZBmju-F5C6c2HOVDi-XXwvABpcv/exec?type=news';
+  const INTERVAL = 30000;
   const KEY = 'ipc-news:v2';
   // Turn the entries of _data/news.yml into the shape this page draws.
   const fromFile = list => ({ news: (Array.isArray(list) ? list : []).map((n, i) => {
@@ -158,6 +162,25 @@ html, body { margin: 0; padding: 0; background: #fff; }
     if (n.highlight === true) item.feature = { summary: n.summary || item.text, topic: n.topic || item.category.toUpperCase(), headline: n.headline || item.title, event: n.event || '', eventDetails: n.event_details || '' };
     return item;
   }) });
+  // Turn the rows of the sheet feed into the same entries as _data/news.yml. Pictures already in the repository are reused.
+  const fromSheet = (rows, file) => fromFile(rows.map(n => {
+    const lines = v => String(v ?? '').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
+    const line = v => lines(v).replace(/\n/g, ' ');
+    const entry = { date: line(n.date), category: line(n.category), title: line(n.title), text: lines(n.text) };
+    if (n.image && n.image.src) {
+      const copy = file.find(k => k.image && k.date === entry.date && k.title === entry.title);
+      entry.image = copy ? copy.image : String(n.image.src);
+      entry.image_alt = line(n.image.alt) || entry.title;
+    }
+    if (n.feature) {
+      const f = n.feature, summary = line(f.summary);
+      // The feed shortens the text when the sheet has no card summary; the page shows the whole text then.
+      const shortened = summary.endsWith('…') && line(n.text).startsWith(summary.slice(0, -1).trim());
+      Object.assign(entry, { highlight: true, summary: shortened || summary === line(n.text) ? '' : summary,
+        topic: line(f.topic), headline: line(f.headline), event: line(f.event), event_details: line(f.eventDetails) });
+    }
+    return entry;
+  }));
   const root = document.getElementById('ipc-news');
   const el = id => root.querySelector('#' + id);
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -171,14 +194,17 @@ html, body { margin: 0; padding: 0; background: #fff; }
   const currentItems = () => sorted.filter(n => n.date.startsWith(year));
 
   function appendImage(container, item, className) {
-    // Image path from _data/news.yml, relative to the repository root (for example news/images/2026-12-urp.jpg).
-    if (!item.image || typeof item.image.src !== 'string' || !/^[\w\-./]+\.(png|jpe?g|gif|webp)$/i.test(item.image.src) || item.image.src.includes('..')) return;
+    // Image path from _data/news.yml, relative to the repository root (for example news/images/2026-12-urp.jpg),
+    // or the picture itself while a new one is only in the sheet.
+    if (!item.image || typeof item.image.src !== 'string') return;
+    const direct = /^(https:\/\/|data:image\/(png|jpeg|gif|webp);base64,)/.test(item.image.src);
+    if (!direct && (!/^[\w\-./]+\.(png|jpe?g|gif|webp)$/i.test(item.image.src) || item.image.src.includes('..'))) return;
     const image = document.createElement('img');
     image.className = className;
     image.alt = item.image.alt || item.title;
     image.decoding = 'async';
     image.addEventListener('error', () => image.remove(), {once: true});
-    image.src = '../' + item.image.src.replace(/^\/+/, '');
+    image.src = direct ? item.image.src : '../' + item.image.src.replace(/^\/+/, '');
     container.appendChild(image);
   }
 
@@ -224,12 +250,12 @@ html, body { margin: 0; padding: 0; background: #fff; }
     const list = payload && Array.isArray(payload.news) ? payload.news.filter(n => n && /^\d{4}-\d{2}/.test(n.date || '')) : [];
     if (!list.length) return false;
     const sig = JSON.stringify(list);
-    if (sig === shown) return true;
+    if (sig === shown || selectedId) return true;  // an open story stays open; the next check updates the list
     shown = sig;
     NEWS = list;
     sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
     years = [...new Set(sorted.map(n => n.date.slice(0,4)))];
-    year = years[0]; page = 1;
+    if (!touched || !years.includes(year)) { year = years[0]; page = 1; }  // keep the reader's place
     featured = sorted.filter(n => n.feature).slice(0,3);
     ['ipc-years','ipc-pagination'].forEach(id => { el(id).hidden = false; });
     el('ipc-archive-title').textContent = 'Explore the archive';
@@ -295,18 +321,35 @@ html, body { margin: 0; padding: 0; background: #fff; }
   try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   let built = null;
   try { built = JSON.parse(document.getElementById('ipc-payload').textContent); } catch (e) {}
-  const ok = render(cached) || render(built);
-  // 2) Load the current list from data/news.json.
-  // If the reader has already clicked something, keep their view; the new list is used next time.
-  fetch(FEED, { cache: 'no-cache' })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(list => {
-      const d = fromFile(list);
-      if (!d.news.length) return;
-      try { localStorage.setItem(KEY, JSON.stringify({ news: d.news })); } catch (e) {}
-      if (!touched) render(d);
-    })
-    .catch(() => { if (!ok) showUnavailable(); });
+  let ok = render(cached) || render(built);
+  // 2) Load the current list from data/news.json, then keep checking the sheet while the page is visible.
+  const load = url => fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout?.(20000) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const show = d => {
+    ok = render(d) || ok;
+    try { localStorage.setItem(KEY, JSON.stringify({ news: d.news })); } catch (e) {}
+  };
+  let file = [], live = false, busy = false;
+  async function check() {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const d = await load(SHEET);
+      const rows = d && !d.error && Array.isArray(d.news) ? d.news : [];
+      // Same rule as tools/sheet-sync: a list that suddenly lost many entries is a mistake, not news.
+      if (!rows.length || rows.length < file.length * 0.7) throw new Error('Feed unavailable');
+      show(fromSheet(rows, file));
+      live = true;
+    } catch (e) {
+      if (!live && file.length) show(fromFile(file));
+      if (!ok) showUnavailable();
+    } finally { busy = false; }
+  }
+  load(FEED).then(list => {
+    file = Array.isArray(list) ? list : [];
+    if (!ok && file.length) show(fromFile(file));
+  }).catch(() => {}).then(check);
+  setInterval(check, INTERVAL);
+  document.addEventListener('visibilitychange', check);
 })();
 </script>
 </body>

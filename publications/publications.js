@@ -3,6 +3,10 @@
   // Publication list: _data/publications.yml in this repository, published by GitHub Pages as data/publications.json.
   // That file is generated from the Google Sheet (see README.md). No code change is needed.
   const FEED = '../data/publications.json';
+  // The public rows of the same sheet, read directly (Apps Script "IPC Lab News"). Checked every 30 s, so an edit
+  // shows without waiting for the copy in the repository. When it does not answer, the page keeps what it has.
+  const SHEET = 'https://script.google.com/macros/s/AKfycbwNoBz6CV-hy7kZjFKRyhjerlrpG4nm5H89jLuc-ZBmju-F5C6c2HOVDi-XXwvABpcv/exec?type=publications&images=deferred';
+  const INTERVAL = 30000;
   // Turn {journals:[...], conferences:[...]} from the YAML file into the list this page draws.
   function fromFile(data){
     const list=[];
@@ -15,6 +19,21 @@
       });
     });
     return list;
+  }
+  // Turn the rows of the sheet feed into the same list as fromFile. Pictures already in the repository are reused;
+  // a new one is loaded from the sheet until the next copy.
+  function fromSheet(rows,file){
+    const tidy=v=>String(v??'').replace(/\s+/g,' ').trim(),id=p=>[p.kind,p.year,p.title].join('|');
+    const copies=new Map(file.map(p=>[id(p),p.image]));
+    return Object.keys(TYPE_LABELS).flatMap(kind=>rows.filter(p=>p&&p.kind===kind&&tidy(p.title)).map(p=>{
+      const year=tidy(p.year),order=Number(p.order)||0;
+      const item={kind,year,order:Math.floor(order/100)===Number(year)?order:0,title:tidy(p.title),authors:tidy(p.authors),venue:tidy(p.venue),link:tidy(p.link),badges:(Array.isArray(p.badges)?p.badges:[]).map(tidy).filter(Boolean),image:''};
+      if(p.image||p.imageRow){
+        item.image=copies.get(id(item))||String(p.image||'');
+        if(!item.image){item.imageRow=p.imageRow;item.imageKey=p.imageKey;}
+      }
+      return item;
+    }));
   }
   const TYPE_LABELS = {'저널':'Journal','학회':'Conference'};
   function safeLink(value) { try { const u=new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } }
@@ -57,10 +76,10 @@
     return items.filter(p=>p.kind===type && (!year || (year==='archive' ? +p.year>=2015 && +p.year<=2021 : String(p.year)===year)) && (!venue || venueGroup(p.venue)===venue) && (!highlighted || p.badges.length) && (!search || [p.title,p.authors,p.venue,...p.badges].join(' ').toLowerCase().includes(search)))
       .sort(newestFirst);
   }
-  if(typeof module==='object' && module.exports){module.exports={fromFile,safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS,yearOptions};return;}
+  if(typeof module==='object' && module.exports){module.exports={fromFile,fromSheet,safeLink,safeImage,filterItems,numberPublications,venueGroup,authorKey,isLabAuthor,nextImageIndex,YEAR_OPTIONS,yearOptions};return;}
   const $=id=>document.getElementById(id);
-  let items=[],type='저널',year='',pending=false,lastContent='';
-  const imageLoader=PublicationImages.createImageLoader(FEED),imageQueue=[],queuedImages=new WeakSet();
+  let items=[],type='저널',year='',pending=false,queued=false,live=false,file=[],lastContent='';
+  const imageLoader=PublicationImages.createImageLoader(new URL(SHEET).href),imageQueue=[],queuedImages=new WeakSet();
   let activeImages=0;
   function queueImages(){
     document.querySelectorAll('.paper-figure img[data-key]').forEach(img=>{
@@ -133,20 +152,37 @@
     $('results').replaceChildren(fragment);$('results').setAttribute('aria-busy','false');
     queueImages();
   }
+  async function load(url){
+    const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout?.(20000)});
+    if(!response.ok)throw new Error('Request failed');
+    return response.json();
+  }
+  function show(list,forceImages){
+    const signature=JSON.stringify(list);
+    if(forceImages)imageLoader.invalidate(list);
+    if(signature===lastContent && !forceImages){queueImages();return;}
+    items=numberPublications(list);lastContent=signature;renderYears();renderVenues();render();
+  }
+  // Show the copy in the repository first, then what the sheet says now.
   async function refresh(forceImages=false){
-    if(pending)return;pending=true;$('refresh').disabled=true;
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+    if(pending){queued=queued||forceImages;return;}
+    pending=true;if(forceImages)$('refresh').disabled=true;
     try{
-      const response=await fetch(FEED,{cache:'no-cache',signal:controller.signal});
-      if(!response.ok)throw new Error('Request failed');const data={publications:fromFile(await response.json())};
-      if(!data.publications.length)throw new Error('Feed unavailable');
-      const signature=JSON.stringify(data.publications);
-      if(forceImages)imageLoader.invalidate(data.publications);
-      if(signature!==lastContent || forceImages){items=numberPublications(data.publications.filter(p=>TYPE_LABELS[p.kind] && typeof p.title==='string').map(p=>({...p,authors:String(p.authors||''),badges:Array.isArray(p.badges)?p.badges:[]})));lastContent=signature;renderYears();renderVenues();render();}
-      else queueImages();
-      $('connection').textContent='';
-    }catch(error){$('connection').textContent='Publications could not be refreshed. Please try Refresh.';$('results').setAttribute('aria-busy','false');if(!lastContent)$('result-count').textContent='Connection unavailable';}
-    finally{clearTimeout(timer);pending=false;$('refresh').disabled=false;}
+      if(!file.length||forceImages){
+        try{file=fromFile(await load(FEED));if(file.length && !live)show(file,false);}catch(error){/* The sheet may still answer. */}
+      }
+      const data=await load(SHEET),list=data && !data.error && Array.isArray(data.publications)?fromSheet(data.publications,file):[];
+      // Same rule as tools/sheet-sync: a list that suddenly lost many papers is a mistake.
+      if(!list.length||list.length<file.length*0.7)throw new Error('Feed unavailable');
+      show(list,forceImages);live=true;$('connection').textContent='';
+    }catch(error){
+      // A missed background check needs no message: the list on screen stays and the next check follows.
+      if(!lastContent||forceImages)$('connection').textContent='Publications could not be loaded. Please reload the page.';
+      if(!lastContent){$('results').setAttribute('aria-busy','false');$('result-count').textContent='Connection unavailable';}
+    }finally{
+      pending=false;$('refresh').disabled=false;
+      if(queued){queued=false;refresh(true);}
+    }
   }
   document.querySelector('.types').addEventListener('click',event=>{const b=event.target.closest('[data-type]');if(!b)return;type=b.dataset.type;year='';$('venue').value='';renderYears();renderVenues();render();});
   $('years').addEventListener('click',event=>{const b=event.target.closest('[data-year]');if(!b)return;year=b.dataset.year;renderYears();render();});
@@ -156,6 +192,7 @@
     roster.querySelectorAll('.member-name').forEach(e=>labAuthors.add(authorKey(e.textContent.trim())));
     if(items.length)render();
   }).catch(()=>{});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainImages();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){drainImages();refresh();}});
+  setInterval(()=>{if(!document.hidden)refresh();},INTERVAL);
   refresh();
 })();

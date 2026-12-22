@@ -1,5 +1,5 @@
 // Project lists from _data/projects.yml (published by GitHub Pages as data/projects.json).
-// The page ships a static copy of the lists; it is replaced with the current file on every page load.
+// The page ships a static copy of the lists; it is replaced with the current file on every page load and checked again every 30 s.
 (() => {
   const root = document.querySelector('[data-projects]');
   const url = window.IPC_PROJECTS_URL;
@@ -37,8 +37,12 @@
   };
   // Show the last list this browser saw right away, then load the current file.
   try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c) render(c); } catch (e) {}
-  fetch(prefix + url, { cache: 'no-cache' })
+  // The file changes a few minutes after an edit in the sheet; an open page picks it up within 30 s.
+  const load = () => document.hidden || fetch(prefix + url, { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(d => { render(d); try { localStorage.setItem(KEY, JSON.stringify({ projects: d.projects })); } catch (e) {} })
     .catch(() => {}); // keep what is shown
+  load();
+  setInterval(load, 30000);
+  document.addEventListener('visibilitychange', load);
 })();

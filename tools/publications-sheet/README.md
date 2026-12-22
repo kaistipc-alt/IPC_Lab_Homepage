@@ -1,4 +1,4 @@
-> **보관용 (2026-12-22부터 사용하지 않음).** 뉴스·과제·논문은 구글 시트에서 고치고, Apps Script 대신 `tools/sheet-sync/` 가 1시간마다 저장소로 가져옵니다. 루트의 README.md를 보세요. 아래는 예전 Apps Script 방식의 기록입니다.
+> **지금도 사용 중입니다.** 홈페이지의 Publications 페이지가 구글 시트의 공개 내용을 이 Apps Script("IPC Lab News" 웹앱)에서 30초마다 읽습니다. 웹앱 배포를 끄거나 주소를 바꾸면 이 갱신이 멈추고, `tools/sheet-sync/` 가 저장소에 저장해 둔 내용만 나옵니다. 사용법은 루트의 README.md를 보세요. 아래는 스크립트를 처음 설치할 때의 기록입니다.
 
 # Live Publications
 
