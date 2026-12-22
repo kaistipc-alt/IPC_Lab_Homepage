@@ -1,9 +1,5 @@
-# 연구 과제 목록 (Research Area 메인 페이지와 각 응용 분야 페이지 아래쪽)
-# - 위에 있을수록 먼저 표시됩니다.
-# - status: ongoing (진행 중) 또는 completed (완료, "Completed projects" 접기 안에 표시)
-# - app: ai, ev, humanoids, rf, wpt 중 하나 → 그 응용 분야 페이지에도 표시. 비워 두면 메인 페이지에만 표시되고 area 글자가 붙습니다.
-# - logo: research-area-v3/assets/partners/ 폴더 안 파일 이름. 비우면 partner_short 글자가 대신 나옵니다.
-# - 사용법: README.md 의 "과제 추가" 항목을 보세요.
+# 이 파일은 구글 시트 "IPC Lab 뉴스 관리"의 Projects 탭에서 자동으로 만들어집니다. 직접 고치지 마세요.
+# 여기서 고친 내용은 다음 자동 반영 때 시트 내용으로 덮어써집니다. 사용법: README.md
 
 - title: "High-performance AI accelerator power delivery (MBVR + IVR)"
   partner: "Samsung Electronics (System LSI)"

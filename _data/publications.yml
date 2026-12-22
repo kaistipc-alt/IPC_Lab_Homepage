@@ -1,7 +1,5 @@
-# 논문 목록 (Publications 페이지: /publications/)
-# - 새 논문은 해당 목록(journals 또는 conferences)의 맨 위에 추가하세요.
-# - 번호(J29, C44 …)는 연도·월 순서로 자동으로 매겨집니다.
-# - 사용법: README.md 의 "논문 추가" 항목을 보세요.
+# 이 파일은 구글 시트 "IPC Lab 뉴스 관리"의 Publications 탭에서 자동으로 만들어집니다. 직접 고치지 마세요.
+# 여기서 고친 내용은 다음 자동 반영 때 시트 내용으로 덮어써집니다. 사용법: README.md
 
 journals:
 
@@ -241,34 +239,6 @@ journals:
 
 conferences:
 
-  - title: "A Series-Stacked Resonant Electrical Variable Capacitor for RF Impedance Matching Systems"
-    authors: "Chaeyoung Moon, Doyeon Eom, Seongjun Kim, Jaeil Baek"
-    venue: "IEEE Energy Conversion Congress and Exposition (ECCE)"
-    year: 2026
-    month: 10
-    link: "https://koasas.kaist.ac.kr/handle/10203/347480"
-
-  - title: "A Half-Bridge Converter with Coupled Inductor for Electrical Power Systems in Satellites"
-    authors: "Seongjun Kim, Dongmin Choi, Kahee Kim, Jaeil Baek, Gun Woo Moon"
-    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
-    year: 2026
-    month: 5
-    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597462"
-
-  - title: "Zero Voltage Switching Technique Using Synchronous Rectifier Control of PWM LLC Resonant Converter for Light Load Efficiency"
-    authors: "Yeonghun Jeong, Dongmin Choi, Taewoo Kim, Jaeil Baek, Gun Woo Moon"
-    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
-    year: 2026
-    month: 5
-    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11596680"
-
-  - title: "A New Full-Bridge Buck-Boost Converter with Coupled-Inductor for EV Solar Roof Application"
-    authors: "Kahee Kim, Dongmin Choi, Seongjun Kim, Jaeil Baek, Gun Woo Moon"
-    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
-    year: 2026
-    month: 5
-    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597223"
-
   - title: "Fully Integrated Voltage Regulators (FIVRs) with Package In-Situ Coupled CoaxMIL Inductor for High Power Density Microprocessor Applications"
     authors: "J. Baek, B. Choi, S. Kulasekaran, H. Do, B. C. Marin, J. I. Chavarria, L. E. Wojewoda, and K. Radhakrishnan"
     venue: "IEEE Applied Power Electronics Conference (APEC)"
@@ -317,7 +287,6 @@ conferences:
     venue: "Open Compute Project (OCP) Annual Symposium 2021"
     year: 2021
     month: 0
-    link: ""
     badges: ["Best Paper Award", "Selected Oral Presentation"]
 
   - title: "Current Balancing of Paralleled Switches in Resonant Converters with Multiphase Coupled Inductor"
@@ -374,7 +343,6 @@ conferences:
     venue: "Open Compute Project (OCP) Annual Symposium 2020"
     year: 2020
     month: 0
-    link: ""
     badges: ["Selected Oral Presentation"]
 
   - title: "A Reverse-Feeding Hold-up Time Strategy for Two-Stage Grid-Interface PFC with a Rectifier-Coupled Boost Inductor"
@@ -552,3 +520,31 @@ conferences:
     year: 2015
     month: 6
     link: "https://doi.org/10.1109/icpe.2015.7167791"
+
+  - title: "A Half-Bridge Converter with Coupled Inductor for Electrical Power Systems in Satellites"
+    authors: "Seongjun Kim, Dongmin Choi, Kahee Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597462"
+
+  - title: "Zero Voltage Switching Technique Using Synchronous Rectifier Control of PWM LLC Resonant Converter for Light Load Efficiency"
+    authors: "Yeonghun Jeong, Dongmin Choi, Taewoo Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11596680"
+
+  - title: "A New Full-Bridge Buck-Boost Converter with Coupled-Inductor for EV Solar Roof Application"
+    authors: "Kahee Kim, Dongmin Choi, Seongjun Kim, Jaeil Baek, Gun Woo Moon"
+    venue: "2026 International Power Electronics Conference, IPEC-Nagasaki 2026 (ECCE-Asia)"
+    year: 2026
+    month: 5
+    link: "https://doi.org/10.23919/IPEC-Nagasaki2026-EC64663.2026.11597223"
+
+  - title: "A Series-Stacked Resonant Electrical Variable Capacitor for RF Impedance Matching Systems"
+    authors: "Chaeyoung Moon, Doyeon Eom, Seongjun Kim, Jaeil Baek"
+    venue: "IEEE Energy Conversion Congress and Exposition (ECCE)"
+    year: 2026
+    month: 10
+    link: "https://koasas.kaist.ac.kr/handle/10203/347480"

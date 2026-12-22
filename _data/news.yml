@@ -1,8 +1,5 @@
-# 뉴스 목록 (News 페이지: /news/)
-# - 새 소식은 맨 위에 추가하세요. 날짜 순서는 자동으로 정렬됩니다.
-# - category: Award, Journal, Conference, People, Research, Collaboration, Recognition, Service 중 하나 (새 이름도 가능)
-# - highlight: true 이면 페이지 위쪽 강조 카드에 나옵니다 (최신 3개까지).
-# - 사용법: README.md 의 "뉴스 추가" 항목을 보세요.
+# 이 파일은 구글 시트 "IPC Lab 뉴스 관리"의 뉴스관리 탭에서 자동으로 만들어집니다. 직접 고치지 마세요.
+# 여기서 고친 내용은 다음 자동 반영 때 시트 내용으로 덮어써집니다. 사용법: README.md
 
 - date: "2026-12"
   category: Award
