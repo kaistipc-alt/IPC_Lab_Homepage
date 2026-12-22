@@ -1,0 +1,16 @@
+# GitHub Pages build settings. Normally there is no need to change this file.
+# Documentation and tools are for people reading the repository, so they are left out of the
+# published site. This also keeps the build from depending on GitHub's theme and metadata service.
+title: IPC Lab Homepage
+description: KAIST Integrated Power Circuit Lab
+exclude:
+  - README.md
+  - gallery/README.md
+  - research-area-v3/HANDOVER.md
+  - research-area-v3/CHANGELOG.md
+  - "research area/applications/README.md"
+  - "research area/assets/projects/README.md"
+  - research-area-v3/assets/apps/CREDITS.md
+  - docs
+  - tools
+  - tests

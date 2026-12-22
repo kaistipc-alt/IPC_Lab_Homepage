@@ -342,6 +342,8 @@ IPC Lab 홈페이지 저장소(kaistipc-alt/IPC_Lab_Homepage)의 Research Area �
 - 큰따옴표가 하나 빠졌거나, 글 안의 큰따옴표를 `\"` 로 쓰지 않음
 - 탭 키로 들여쓰기 함
 
+오류 메시지에 `503` 이나 `No server is currently available` 이 보이면 파일 문제가 아니라 GitHub 쪽 일시 장애입니다. 그 실행 화면 오른쪽 위 **Re-run jobs → Re-run failed jobs** 를 누르면 됩니다.
+
 고치기 어려우면 오류 메시지와 파일 내용을 AI에게 붙여 넣고 "형식 오류만 고쳐 줘"라고 하면 됩니다.
 
 **되돌리고 싶어요** — 파일 화면 오른쪽 위 **History** 에서 바꾸기 전 버전을 열어 내용을 복사해 다시 붙여 넣거나, 해당 변경(commit) 화면의 `…` 메뉴에서 **Revert** 를 누릅니다.
