@@ -13,7 +13,7 @@ tpl = open(os.path.join(root, 'template.html'), encoding='utf-8').read()
 ALT = {
     'circuit': 'Stacked point-of-load module: a top board with rows of ceramic capacitors, copper windings and ferrite cores between two boards, and solder pins along the bottom',
     'pdn': 'Exploded power delivery path: regulator on the motherboard, plated vias, BGA solder balls, package substrate with decoupling capacitors, flip-chip bumps and the processor',
-    'magnetics': 'Toroidal ferrite core wound with copper wire, with a blue magnetic-flux loop circulating in the core',
+    'magnetics': 'A LEGO-PoL vertical four-phase coupled inductor turning and assembling: two ferrite core halves close over four machined copper windings that each turn 90 degrees around one corner post.',
 }
 
 
