@@ -9,7 +9,7 @@
 
 - date: "2026-12"
   category: Journal
-  title: "Dongjin's paper on hybrid SC architectures for AI accelerators has been accepted to IEEE TPE"
+  title: "Dongjin's paper on hybrid SC architectures for AI accelerators has been accepted to IEEE TPEL"
   text: "Dongjin Chae's paper on hybrid switched-capacitor architectures for high-performance AI accelerators has been accepted to IEEE Transactions on Power Electronics! Congrats, Dongjin! This work presents a promising direction for next-generation voltage regulator modules (VRMs) for high-performance AI accelerators."
   highlight: true
 
