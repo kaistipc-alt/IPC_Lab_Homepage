@@ -13,6 +13,16 @@
   text: "Dongjin Chae's paper on hybrid switched-capacitor architectures for high-performance AI accelerators has been accepted to IEEE Transactions on Power Electronics! Congrats, Dongjin! This work presents a promising direction for next-generation voltage regulator modules (VRMs) for high-performance AI accelerators."
   highlight: true
 
+- date: "2026-12"
+  category: People
+  title: "Welcome to IPC Lab, Chaewon Jeong"
+  text: "Chaewon Jeong joins Integrated Power Circuit (IPC) Lab. Welcome, Chaewon!"
+
+- date: "2026-12"
+  category: People
+  title: "Welcome to IPC Lab, Hyunho Cheon"
+  text: "Hyunho Cheon joins Integrated Power Circuit (IPC) Lab. Welcome, Hyunho!"
+
 - date: "2026-10"
   category: Conference
   title: "Dongjin's work on VRM for AI accelerators has been accepted for APEC 2027"
