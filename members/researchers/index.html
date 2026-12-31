@@ -7,6 +7,7 @@
 
 <title>Researchers | Integrated Power Lab</title>
 <script src="../photos.js?v=fade-in-1" defer></script>
+<script src="../photo-egg.js?v=burst-1" defer></script>
 
 <style>
 
@@ -1694,44 +1695,6 @@ a {
 
 
 
-
-<script>
-/* Easter egg: 10 clicks within 30 seconds on a photo that has data-next-photo
-   swap it for that picture. Nothing is stored, so a refresh restores the original. */
-document.querySelectorAll('.member-photo[data-next-photo]').forEach(photo => {
-    const clicksNeeded = 10;
-    const windowMs = 30000;
-    let clicks = [];
-    let next = null;
-
-    photo.style.touchAction = 'manipulation'; /* no double-tap zoom on phones */
-    photo.addEventListener('mousedown', event => {
-        if (event.detail > 1) event.preventDefault(); /* no text selection */
-    });
-
-    photo.addEventListener('click', async function onClick(event) {
-        if (!next) {
-            next = new Image();
-            next.src = photo.dataset.nextPhoto;
-        }
-        clicks = [...clicks, event.timeStamp].slice(-clicksNeeded);
-        if (clicks.length < clicksNeeded || event.timeStamp - clicks[0] > windowMs) return;
-
-        clicks = [];
-        try {
-            await next.decode();
-        } catch {
-            next = null; /* keep the original photo; clicking again retries */
-            return;
-        }
-        photo.removeEventListener('click', onClick);
-        photo.src = next.src;
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            photo.animate([{ opacity: 0 }, {}], { duration: 600, easing: 'ease-out' });
-        }
-    });
-});
-</script>
 
 </body>
 
